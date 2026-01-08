@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPI2RO Plus | The Inside-Out Skin Rescue Protocol</title>
+    <meta name="description" content="Relief for Eczema and Sensitive Skin starts in the Gut. The #1 Dual Spirulina Detox for Singapore Urbanites.">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CI Color Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#003b28',   /* Primary Brand Color */
+                            main: '#00c955',   /* CTA / Highlight Color */
+                            light: '#e8f7ee',  /* Background Tint */
+                            alert: '#ef4444',  /* Urgency */
+                            gold: '#fbbf24',   /* Premium Accents */
+                            surface: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slight': 'bounce 2s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.3s ease-out forwards',
+                        'zoom-in-out': 'zoomInOut 2s ease-in-out infinite', // Added Zoom Effect
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        zoomInOut: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-pattern {
+            background-color: #003b28;
+            background-image: radial-gradient(#004d35 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-25deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 200%; }
+        }
+        /* Mobile Sticky CTA spacer */
+        .pb-safe { padding-bottom: 80px; }
+        
+        .check-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00c955;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal-open { overflow: hidden; }
+        #advisor-modal { transition: opacity 0.3s ease; }
+        #advisor-modal.hidden { opacity: 0; pointer-events: none; }
+        #advisor-modal:not(.hidden) { opacity: 1; pointer-events: auto; }
+
+        /* Cart Sidebar Styles */
+        #cart-sidebar { transition: transform 0.3s ease-in-out; }
+        #cart-sidebar.translate-x-full { transform: translateX(100%); }
+        #cart-sidebar.translate-x-0 { transform: translateX(0); }
+        #cart-overlay.hidden { display: none; }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 pb-safe relative">
+
+    <!-- Announcement Bar -->
+    <div class="bg-brand-main text-brand-dark text-xs font-bold text-center py-2 px-4 uppercase tracking-wide">
+        🇸🇬 Singapore Exclusive: Free Priority Shipping Ends Tonight!
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-black text-2xl tracking-tighter text-brand-dark">
+                SPI<span class="text-brand-main">2</span>RO <span class="text-sm font-medium ml-1 bg-brand-dark text-white px-1 rounded">PLUS</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="#offer" class="hidden md:block bg-brand-dark text-white px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition text-sm">
+                    Shop The Offer
+                </a>
+                
+                <!-- CART ICON -->
+                <button onclick="toggleCart()" class="relative p-2 text-brand-dark hover:bg-gray-100 rounded-full transition">
+                    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-brand-alert text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SHOPPING CART SIDEBAR -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl transform translate-x-full flex flex-col">
+        
+        <!-- Cart Header -->
+        <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white z-10">
+            <h2 class="font-bold text-lg flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i> My Shopping Cart
+            </h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 rounded-full">
+                <i data-lucide="x" class="w-6 h-6 text-gray-500"></i>
+            </button>
+        </div>
+
+        <!-- Timer Banner (Hidden by default, shown via JS if cart !empty) -->
+        <div id="cart-timer-banner" class="bg-red-50 p-3 text-center border-b border-red-100 hidden">
+            <p class="text-brand-alert font-bold text-sm animate-pulse">
+                🔥 Hurry Up ! Limited 43 Sets Promo Package
+            </p>
+            <div id="countdown-timer" class="text-2xl font-black text-red-600 font-mono mt-1">
+                10:00:00
+            </div>
+        </div>
+
+        <!-- Cart Content (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide">
+            
+            <!-- Cart Items Area -->
+            <div id="cart-items-container" class="space-y-4">
+                <!-- Empty State -->
+                <div id="empty-cart-msg" class="text-center py-10 text-gray-400">
+                    <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                    <p>Your cart is empty</p>
+                    <button onclick="toggleCart(); document.getElementById('offer').scrollIntoView({behavior: 'smooth'})" class="mt-4 text-brand-main font-bold text-sm underline">Start Shopping</button>
+                </div>
+            </div>
+
+            <!-- Upsell Area (Hidden by default) -->
+            <div id="upsell-container" class="hidden bg-brand-light/50 border-2 border-dashed border-brand-main rounded-xl p-4 relative">
+                <div class="absolute -top-3 left-4 bg-brand-main text-brand-dark text-xs font-bold px-2 py-1 rounded">
+                    SPECIAL UPGRADE OFFER
+                </div>
+                <p id="upsell-text" class="text-sm font-bold text-brand-dark mb-3 mt-2"></p>
+                <button id="upsell-btn" class="w-full bg-brand-dark text-white py-2 rounded-lg font-bold text-sm shadow hover:bg-opacity-90 transition">
+                    Yes! Upgrade My Order
+                </button>
+            </div>
+
+            <!-- NEW: LIVE FEEDBACK SECTION -->
+            <div class="mt-6 border-t border-gray-100 pt-6">
+                <!-- Header with Blinking Dot -->
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    </span>
+                    <h3 class="font-bold text-brand-dark text-sm uppercase tracking-wide">Live Feedback</h3>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <!-- Feedback 1: Itch/Eczema -->
+                    <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <img src="https://cdn.estore5s.com/estore/1805/1805_36323_XKB6QJM7.png" class="w-8 h-8 rounded-full border border-white shadow-sm object-cover" alt="Alicia">
+                                <div>
+                                    <div class="font-bold text-xs text-brand-dark">Alicia Tan</div>
+                                    <div class="text-[10px] text-gray-500">34, Jurong West</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex text-brand-gold justify-end">
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <div class="relative w-3 h-3">
+                                        <i data-lucide="star" class="w-3 h-3 text-gray-300 fill-current absolute top-0 left-0"></i>
+                                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                            <i data-lucide="star" class="w-3 h-3 text-brand-gold fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-[9px] font-bold text-brand-main mt-0.5">4.9 / 5 Star</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-700 leading-snug">"Reduced my eczema flare-ups significantly. The itchiness at night is gone!"</p>
+                    </div>
+
+                    <!-- Feedback 2: Sensitive Skin/Service -->
+                    <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <img src="https://cdn.estore5s.com/estore/1805/1805_36322_KCjFtA9A.png" class="w-8 h-8 rounded-full border border-white shadow-sm object-cover" alt="Marcus">
+                                <div>
+                                    <div class="font-bold text-xs text-brand-dark">Marcus Lim</div>
+                                    <div class="text-[10px] text-gray-500">29, Tampines</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex text-brand-gold justify-end">
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <div class="relative w-3 h-3">
+                                        <i data-lucide="star" class="w-3 h-3 text-gray-300 fill-current absolute top-0 left-0"></i>
+                                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                            <i data-lucide="star" class="w-3 h-3 text-brand-gold fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-[9px] font-bold text-brand-main mt-0.5">4.9 / 5 Star</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-700 leading-snug">"Great for sensitive skin. Seller was very patient in explaining the dosage. Excellent service."</p>
+                    </div>
+
+                    <!-- Feedback 3: Fast Delivery (UPDATED IMAGE) -->
+                    <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <img src="https://cdn.estore5s.com/estore/1805/1805_36324_fZRLTd0r.png" class="w-8 h-8 rounded-full border border-white shadow-sm object-cover" alt="Siti">
+                                <div>
+                                    <div class="font-bold text-xs text-brand-dark">Siti Rahmah</div>
+                                    <div class="text-[10px] text-gray-500">41, Woodlands</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex text-brand-gold justify-end">
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <div class="relative w-3 h-3">
+                                        <i data-lucide="star" class="w-3 h-3 text-gray-300 fill-current absolute top-0 left-0"></i>
+                                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                            <i data-lucide="star" class="w-3 h-3 text-brand-gold fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-[9px] font-bold text-brand-main mt-0.5">4.9 / 5 Star</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-700 leading-snug">"Ordered yesterday and received it today! Super fast delivery. Excited to try!"</p>
+                    </div>
+
+                    <!-- Feedback 4: New Entry (UPDATED NAME to Mr. Lee) -->
+                    <div class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <img src="https://cdn.estore5s.com/estore/1805/1805_36321_Shgwxezn.png" class="w-8 h-8 rounded-full border border-white shadow-sm object-cover" alt="Mr. Lee">
+                                <div>
+                                    <div class="font-bold text-xs text-brand-dark">Mr. Lee</div>
+                                    <div class="text-[10px] text-gray-500">55, Bedok</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="flex text-brand-gold justify-end">
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                    <div class="relative w-3 h-3">
+                                        <i data-lucide="star" class="w-3 h-3 text-gray-300 fill-current absolute top-0 left-0"></i>
+                                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                            <i data-lucide="star" class="w-3 h-3 text-brand-gold fill-current"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-[9px] font-bold text-brand-main mt-0.5">4.9 / 5 Star</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-700 leading-snug">"Finally found something natural that works for my itchy skin. Recommend!"</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Checkout Footer (UPDATED with proceedToCheckout) -->
+        <div class="p-4 border-t border-gray-100 bg-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+            <div class="flex justify-between items-end mb-4">
+                <span class="text-gray-500 font-medium">Total:</span>
+                <span id="cart-total" class="text-2xl font-black text-brand-dark">$0.00</span>
+            </div>
+            <button onclick="proceedToCheckout()" class="w-full bg-brand-main text-brand-dark font-black py-4 rounded-xl shadow-lg hover:bg-green-400 transition flex items-center justify-center gap-2">
+                Secure Checkout <i data-lucide="lock" class="w-4 h-4"></i>
+            </button>
+            <div class="text-center mt-3 flex justify-center gap-2 grayscale opacity-70">
+                <img src="https://cdn.estore5s.com/estore/438/438_36287_SH81dPni.jpg" class="h-4 w-auto">
+                <img src="https://cdn.estore5s.com/estore/438/438_36288_1SOYOOre.png" class="h-4 w-auto">
+                <span class="text-[10px] text-gray-400 font-bold self-center">SSL ENCRYPTED</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero-pattern text-white pt-12 pb-20 px-4 relative overflow-hidden">
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-white/10 text-brand-main px-3 py-1 rounded-full text-xs font-bold mb-4 uppercase tracking-wider border border-white/20">
+                New "Gut-Skin Axis" Protocol
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-6">
+                Is Your Recurring Eczema A <span class="text-brand-main">Cry For Help</span> From Your Gut?
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                The hidden root cause of itchy, red, sensitive skin isn't just on the surface. Discover the <strong>Inside-Out Skin Rescue Protocol</strong> designed specifically for the Singaporean urban lifestyle.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#offer" class="shimmer w-full md:w-auto bg-brand-main text-brand-dark font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(0,201,85,0.4)] hover:scale-105 transition transform">
+                    Claim My 6-Month Relief Bundle
+                </a>
+                <p class="text-xs text-gray-400 mt-2 md:mt-0">30-Day Money Back Guarantee</p>
+            </div>
+        </div>
+
+        <!-- Hero Image Overlay -->
+        <div class="max-w-4xl mx-auto mt-12 relative">
+            <div class="bg-white rounded-2xl shadow-2xl p-4 md:p-8 flex flex-col md:flex-row items-center gap-6">
+                <div class="md:w-1/2">
+                    <!-- Updated Hero Image -->
+                    <div class="relative bg-gray-100 rounded-lg aspect-video flex items-center justify-center overflow-hidden group">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36231_Nsq0Sv8R.webp" alt="SPI2RO Plus Before & After 38 Days" class="w-full h-full object-cover">
+                        
+                        <!-- UPDATED: Corner Labels (Before Red Background) -->
+                        <div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                            Before
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-brand-main text-brand-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
+                            After 38 Days
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-brand-dark font-bold text-xl mb-2">Why 12,400+ Singaporeans Switched</h3>
+                    <ul class="check-list space-y-2 text-gray-600 text-sm">
+                        <li>Stops the itch-scratch cycle naturally.</li>
+                        <li>No steroid creams or thinning skin side-effects.</li>
+                        <li>Flushes Hawker food toxins & heavy metals.</li>
+                        <li>Convenient Chewable: No water needed.</li>
+                    </ul>
+                    <div class="mt-4 flex items-center gap-2">
+                        <div class="flex text-brand-gold relative">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <!-- Half Star -->
+                            <div class="relative w-4 h-4">
+                                <i data-lucide="star" class="w-4 h-4 text-gray-300 fill-current absolute top-0 left-0"></i>
+                                <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                    <i data-lucide="star" class="w-4 h-4 text-brand-gold fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-gray-800">4.9 / 5 Stars</span>
+                    </div>
+
+                    <!-- SOCIAL PROOF LOGOS (Original Color) -->
+                    <div class="mt-6 pt-4 border-t border-gray-100">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-3">Certified Safe & Pure:</p>
+                        <div class="flex flex-wrap gap-4 items-center">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36219_QFqR7Uq4.png" class="h-10 w-auto object-contain transition hover:scale-105" alt="GMP Certified">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36220_9zdCH5BR.png" class="h-10 w-auto object-contain transition hover:scale-105" alt="Halal Certified">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36217_Wwk2Gr0j.png" class="h-10 w-auto object-contain transition hover:scale-105" alt="MeSTI">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36218_F6cgmoOL.png" class="h-10 w-auto object-contain transition hover:scale-105" alt="HACCP">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROBLEM SECTION -->
+    <section class="py-16 px-4 max-w-3xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-brand-dark mb-10">
+            Why Creams & Lotions <span class="underline decoration-brand-main underline-offset-4">Fail</span> You
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    Living in Singapore, you face a "Toxic Storm":
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="bg-red-50 p-3 rounded-full h-fit text-red-500"><i data-lucide="thermometer-sun" class="w-6 h-6"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Humidity & Sweat</h4>
+                            <p class="text-sm text-gray-600">Clogs pores and traps toxins, triggering eczema flare-ups.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-red-50 p-3 rounded-full h-fit text-red-500"><i data-lucide="utensils-crossed" class="w-6 h-6"></i></div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Hawker Diet</h4>
+                            <p class="text-sm text-gray-600">High sugar, oil, and carbs lead to "Leaky Gut", allowing toxins to seep into your bloodstream and erupt through your skin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-100 rounded-xl p-6 border-l-4 border-brand-main">
+                <h3 class="font-bold text-lg mb-2">The Truth:</h3>
+                <p class="text-gray-700 italic">"Your skin is your body's dashboard. If the warning light (eczema) is blinking, smashing the bulb (applying steroids) doesn't fix the engine (your gut)."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="bg-brand-light py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brand-dark font-semibold uppercase tracking-widest text-sm">The Solution</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mt-2">
+                    Enter <span class="text-brand-main">Blue Spirulina</span>: Nature's Anti-Inflammatory
+                </h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">SPI2RO Plus isn't just a laxative. It's a comprehensive <strong>Gut-Skin Restoration System</strong>.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-check" class="w-8 h-8"></i></div>
+                    <h3 class="font-bold text-xl mb-2">1. Repair</h3>
+                    <p class="text-sm text-gray-600"><strong>Blue Spirulina</strong> fights internal inflammation, calming redness and itchiness from within.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="trash-2" class="w-8 h-8"></i></div>
+                    <h3 class="font-bold text-xl mb-2">2. Detox</h3>
+                    <p class="text-sm text-gray-600"><strong>Green Spirulina</strong> binds to heavy metals and dietary toxins, flushing them out safely.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="zap" class="w-8 h-8"></i></div>
+                    <h3 class="font-bold text-xl mb-2">3. Reset</h3>
+                    <p class="text-sm text-gray-600"><strong>Spinach + Enzymes</strong> ensure you digest food properly, preventing "food rot".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL AFTER SOLUTION (Updated Michelle C) -->
+    <section class="py-12 px-4 bg-white border-b border-gray-100">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-8">
+            <div class="w-full md:w-1/3 flex justify-center">
+                <!-- Result Image on Left -->
+                <div class="w-full h-auto rounded-xl overflow-hidden border-4 border-brand-light shadow-lg">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36235_dBtq1Mxi.webp" alt="Michelle C. Results" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="w-full md:w-2/3 text-left">
+                <!-- UPDATED: 5 Stars with Text -->
+                <div class="flex items-center mb-4">
+                    <div class="flex text-brand-gold relative mr-2">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <div class="relative w-5 h-5">
+                            <i data-lucide="star" class="w-5 h-5 text-gray-300 fill-current absolute top-0 left-0"></i>
+                            <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                                <i data-lucide="star" class="w-5 h-5 text-brand-gold fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-gray-500">4.9 / 5 stars</span>
+                </div>
+
+                <h3 class="text-xl md:text-2xl font-bold text-brand-dark mb-4 leading-tight">
+                    "I was skeptical because I've tried everything. But the Blue Spirulina really works. The angry red patches on my neck cooled down in just 2 weeks."
+                </h3>
+                
+                <!-- Profile Picture Side-by-Side with Name -->
+                <div class="flex items-center gap-4">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_35935_Gkbi73bl.webp" alt="Michelle C." class="w-12 h-12 rounded-full object-cover border-2 border-brand-light">
+                    <div>
+                        <!-- UPDATED: Added Verified Image Badge next to name -->
+                        <div class="font-bold text-brand-dark text-lg flex items-center gap-1">
+                            Michelle C.
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36320_sm6wPyjf.webp" alt="Verified" class="h-5 w-auto object-contain ml-1">
+                        </div>
+                        <div class="text-xs text-gray-500 font-medium">28 years old, Ang Mo Kio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MRBA SECTION -->
+    <section class="py-16 px-4 bg-white relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-brand-main font-bold tracking-widest text-xs uppercase">Scientific Authority</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mt-2 mb-4">
+                    Medical Research Board Advisor (MRBA)
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Meet the Brilliant Minds behind SPIRO+. An unparalleled collaboration between academia, medicine, and space science.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Advisor 1 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(0)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35955_rD5zhzj8.webp" alt="Dr. Phan Chia Wei" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Phan Chia Wei</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Medical Biotech</p>
+                </div>
+                <!-- Advisor 2 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(1)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35949_yhL1mUKi.webp" alt="Dr. Amir Farid Isahak" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Amir Farid Isahak</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">O&G Specialist</p>
+                </div>
+                <!-- Advisor 3 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(2)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35948_CsylMtfW.webp" alt="Prof. Chai Lay Ching" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Prof. Chai Lay Ching</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Food Science</p>
+                </div>
+                <!-- Advisor 4 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(3)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35951_IG5CvTih.webp" alt="Mr. Ray Yap" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Mr. Ray Yap</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Scientific Officer</p>
+                </div>
+                <!-- Advisor 5 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(4)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35950_ZosECK37.webp" alt="Dr. Sandy" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Sandy</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Pharm Tech</p>
+                </div>
+                <!-- Advisor 6 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(5)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35954_bmrVrOIA.webp" alt="Dr. Alan Piong" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Alan Piong</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Strategy Consultant</p>
+                </div>
+                <!-- Advisor 7 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(6)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35947_swaGYHY7.webp" alt="Prof. Kim Kah Hwi" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Prof. Kim Kah Hwi</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Neurophysiology</p>
+                </div>
+                <!-- Advisor 8 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(7)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35952_Uwa48PCf.webp" alt="Dr. Lin Chih-Feng" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Lin Chih-Feng</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Digestive Specialist</p>
+                </div>
+                <!-- Advisor 9 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(8)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35946_KLRWHkAm.webp" alt="Dr. Paul Strodtbeck" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Paul Strodtbeck</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Clinical Consultant</p>
+                </div>
+                <!-- Advisor 10 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(9)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36206_uLRJKrrj.png" alt="Dr. Ester Ellen Trees Bolt" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Ester Bolt</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Scientific Advisor</p>
+                </div>
+                <!-- Advisor 11 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(10)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35953_suJBR4Hd.webp" alt="Dr. Rizki Nasution" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Rizki Nasution</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Consultant Physician</p>
+                </div>
+                <!-- Advisor 12 -->
+                <div class="group cursor-pointer text-center" onclick="openModal(11)">
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-light group-hover:border-brand-main transition mb-4 relative bg-gray-100">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36207_YiiKqcHY.png" alt="Dr. Hoo Kie Ngie" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-brand-dark text-lg leading-tight">Dr. Hoo Kie Ngie</h3>
+                    <p class="text-xs text-brand-main font-bold mt-1 uppercase">Veterinary Surgeon</p>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 text-xs mt-8 flex items-center justify-center gap-1">
+                <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i> Click on any profile to view full credentials
+            </p>
+        </div>
+    </section>
+
+    <!-- NEW: IMAGE TESTIMONIALS SECTION -->
+    <section class="py-16 px-4 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark">Real Customer Transformations</h2>
+                <p class="text-gray-500 mt-2">See the visible difference SPI2RO Plus makes.</p>
+            </div>
+            
+            <!-- UPDATED: Masonry Layout for better fitting testimonial cards -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                <!-- Testimonial Card 1 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36237_a8V6Hk7i.webp" alt="Customer Result 1" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                
+                <!-- Testimonial Card 2 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36236_qtaFD3qk.webp" alt="Customer Result 2" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                
+                <!-- Testimonial Card 3 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36234_BvkVM1sV.webp" alt="Customer Result 3" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                
+                <!-- Testimonial Card 4 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36232_96bUA5Wi.webp" alt="Customer Result 4" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+                
+                <!-- Testimonial Card 5 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36229_vbv6A1ji.webp" alt="Customer Result 5" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <!-- Testimonial Card 6 -->
+                <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-white hover:shadow-xl transition-shadow duration-300">
+                    <img src="https://cdn.estore5s.com/estore/1805/1805_36228_aQxvFGHi.webp" alt="Customer Result 6" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-center text-brand-dark mb-10">
+                Comparison Table
+            </h2>
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+                <div class="grid grid-cols-3 bg-brand-dark text-white p-4 items-center">
+                    <div class="font-bold text-sm md:text-base pl-2">Feature</div>
+                    <div class="text-center font-bold text-brand-main text-sm md:text-lg flex flex-col items-center">
+                        SPI2RO Plus
+                    </div>
+                    <div class="text-center font-bold text-gray-400 text-xs md:text-sm">
+                        Others / <br>Medicine
+                    </div>
+                </div>
+
+                <!-- Row 1 -->
+                <div class="grid grid-cols-3 p-4 border-b border-gray-100 items-center hover:bg-gray-50 transition">
+                    <div class="text-xs md:text-sm font-semibold text-gray-700">Deep Detoxification</div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-main"></i>
+                    </div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-3 p-4 border-b border-gray-100 items-center hover:bg-gray-50 transition">
+                    <div class="text-xs md:text-sm font-semibold text-gray-700">Promotes Digestion</div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-main"></i>
+                    </div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="grid grid-cols-3 p-4 border-b border-gray-100 items-center hover:bg-gray-50 transition">
+                    <div class="text-xs md:text-sm font-semibold text-gray-700">Replenishes Nutrients</div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-main"></i>
+                    </div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-gray-300"></i>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="grid grid-cols-3 p-4 items-center bg-green-50/50">
+                    <div class="text-xs md:text-sm font-semibold text-gray-700">Enhances Absorption</div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-main"></i>
+                    </div>
+                    <div class="text-center flex justify-center">
+                        <i data-lucide="x-circle" class="w-6 h-6 text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NEW: MID-PAGE CTA (Location B - Evaluation Logic) -->
+            <div class="mt-8 text-center">
+                <p class="text-gray-600 mb-4 font-medium">See why 12,400+ users switched to the natural protocol?</p>
+                <a href="#offer" class="inline-flex items-center gap-2 bg-brand-dark text-white px-8 py-4 rounded-full font-bold shadow-lg hover:scale-105 transition transform">
+                    Start My Detox Journey <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF / TRUSTED BY SECTION (REDESIGNED - FIXED) -->
+    <section class="py-20 px-4 max-w-6xl mx-auto bg-white">
+        <!-- Section Title -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-4">Trusted by 1349+ Customers in Singapore</h2>
+            <p class="text-gray-500 max-w-2xl mx-auto">Real results from verified purchases. Join the community restoring their gut health naturally.</p>
+        </div>
+
+        <!-- Review Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Review Card 1: Jessica -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition duration-300 flex flex-col h-full relative">
+                <!-- Quote Icon Background -->
+                <div class="absolute top-6 right-6 text-gray-200">
+                    <i data-lucide="quote" class="w-10 h-10 fill-current opacity-20"></i>
+                </div>
+
+                <!-- Header: Image & Name -->
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="relative">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35991_WbB1VVnD.webp" alt="Jessica Lim" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-sm">
+                        <div class="absolute -bottom-1 -right-1 bg-green-500 rounded-full p-1 border-2 border-white">
+                            <i data-lucide="check" class="w-3 h-3 text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-dark text-lg flex items-center gap-1">
+                            Jessica Lim
+                            <!-- UPDATED: Verified Image Badge -->
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36320_sm6wPyjf.webp" alt="Verified" class="h-5 w-auto object-contain ml-1">
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Age 32, Woodlands</div>
+                    </div>
+                </div>
+
+                <!-- Stars -->
+                <div class="flex text-brand-gold mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <div class="relative w-5 h-5">
+                        <i data-lucide="star" class="w-5 h-5 text-gray-300 fill-current absolute top-0 left-0"></i>
+                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                            <i data-lucide="star" class="w-5 h-5 text-brand-gold fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <p class="text-gray-700 text-base italic leading-relaxed mb-6 flex-grow">
+                    "I spent thousands on dermatologists. Nothing worked. After 2 weeks on SPI2RO Plus, the weeping eczema on my hands dried up. It's not just a detox; it saved my skin."
+                </p>
+
+                <!-- Footer: Consumption Badge -->
+                <div class="pt-4 border-t border-gray-200 mt-auto">
+                    <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-brand-light shadow-sm">
+                        <i data-lucide="package-check" class="w-4 h-4 text-brand-main"></i>
+                        <span class="text-xs font-bold text-brand-dark">Consumed 2 SPIRO+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Card 2: David -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition duration-300 flex flex-col h-full relative">
+                <div class="absolute top-6 right-6 text-gray-200">
+                    <i data-lucide="quote" class="w-10 h-10 fill-current opacity-20"></i>
+                </div>
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="relative">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35990_z5UsRtMZ.webp" alt="David Koh" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-sm">
+                        <div class="absolute -bottom-1 -right-1 bg-brand-main rounded-full p-1 border-2 border-white">
+                            <i data-lucide="check" class="w-3 h-3 text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-dark text-lg flex items-center gap-1">
+                            David Koh
+                            <!-- UPDATED: Verified Image Badge -->
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36320_sm6wPyjf.webp" alt="Verified" class="h-5 w-auto object-contain ml-1">
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Age 29, Yi Shun</div>
+                    </div>
+                </div>
+
+                <div class="flex text-brand-gold mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <div class="relative w-5 h-5">
+                        <i data-lucide="star" class="w-5 h-5 text-gray-300 fill-current absolute top-0 left-0"></i>
+                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                            <i data-lucide="star" class="w-5 h-5 text-brand-gold fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-gray-700 text-base italic leading-relaxed mb-6 flex-grow">
+                    "Convenient. I just pop a tablet after lunch. My back acne has cleared up significantly, and I don't feel bloated after eating hawker food anymore."
+                </p>
+
+                <div class="pt-4 border-t border-gray-200 mt-auto">
+                    <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-brand-light shadow-sm">
+                        <i data-lucide="package-check" class="w-4 h-4 text-brand-main"></i>
+                        <span class="text-xs font-bold text-brand-dark">Consumed 3 SPIRO+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Card 3: Andrew -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-md transition duration-300 flex flex-col h-full relative">
+                <div class="absolute top-6 right-6 text-gray-200">
+                    <i data-lucide="quote" class="w-10 h-10 fill-current opacity-20"></i>
+                </div>
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="relative">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_35993_sQuGn1oR.webp" alt="Andrew" class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-sm">
+                        <div class="absolute -bottom-1 -right-1 bg-brand-main rounded-full p-1 border-2 border-white">
+                            <i data-lucide="check" class="w-3 h-3 text-white"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-dark text-lg flex items-center gap-1">
+                            Andrew
+                            <!-- UPDATED: Verified Image Badge -->
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36320_sm6wPyjf.webp" alt="Verified" class="h-5 w-auto object-contain ml-1">
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1">Age 35, Tampines</div>
+                    </div>
+                </div>
+
+                <div class="flex text-brand-gold mb-4">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <div class="relative w-5 h-5">
+                        <i data-lucide="star" class="w-5 h-5 text-gray-300 fill-current absolute top-0 left-0"></i>
+                        <div class="absolute top-0 left-0 w-1/2 overflow-hidden">
+                            <i data-lucide="star" class="w-5 h-5 text-brand-gold fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-gray-700 text-base italic leading-relaxed mb-6 flex-grow">
+                    "Finally found something that works for my sensitive skin. The bloated feeling is gone, and my digestion is regular now. Highly recommend for anyone with gut issues."
+                </p>
+
+                <div class="pt-4 border-t border-gray-200 mt-auto">
+                    <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-brand-light shadow-sm">
+                        <i data-lucide="package-check" class="w-4 h-4 text-brand-main"></i>
+                        <span class="text-xs font-bold text-brand-dark">Consumed 4 SPIRO+</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NEW SECTION: VALUE STACK BREAKDOWN (Updated Content & Styling - Green FREE & Straight Line) -->
+    <section class="py-16 px-4 bg-white border-t border-gray-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-blue-50/50 rounded-3xl p-8 md:p-12 border border-blue-100 shadow-lg relative overflow-hidden">
+                
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-black text-brand-dark uppercase tracking-tight">
+                        Here's What You Get Today
+                    </h2>
+                    <!-- UPDATED: Replaced subtitle with Shield + Text -->
+                    <div class="mt-3">
+                        <p class="text-brand-dark font-bold text-xl flex items-center justify-center gap-2">
+                            🛡️ 100% Guaranteed
+                        </p>
+                        <p class="text-gray-600 text-sm mt-1 max-w-2xl mx-auto">
+                            Results are clinically tested and proved by 100K over users within the 8 years
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Left: Stack Visual (With Bubble) -->
+                    <!-- UPDATED: Flex center to ensure alignment with right column -->
+                    <div class="relative group flex items-center justify-center h-full">
+                        <div class="aspect-square w-full max-w-md bg-brand-light/30 rounded-2xl shadow-inner flex items-center justify-center p-2 z-10 relative overflow-hidden">
+                             <img src="https://cdn.estore5s.com/estore/1805/1805_36290_392ENLjJ.webp" alt="Value Stack Bundle" class="w-full h-full object-contain rounded-xl transform group-hover:scale-105 transition duration-500">
+                             
+                             <!-- Value Bubble at Bottom Right -->
+                             <div class="absolute bottom-4 right-4 bg-brand-gold text-brand-dark font-black text-lg px-4 py-2 rounded-full shadow-xl transform rotate-[-5deg] border-2 border-white z-20 animate-bounce-slight">
+                                 Value $745
+                             </div>
+                        </div>
+                        <!-- Decorative Blobs -->
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-brand-main rounded-full filter blur-[60px] opacity-20 animate-pulse-slow"></div>
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-400 rounded-full filter blur-[60px] opacity-20 animate-pulse-slow"></div>
+                    </div>
+
+                    <!-- Right: The List -->
+                    <div class="space-y-4 flex flex-col justify-center h-full">
+                        
+                        <!-- Item 1: UPDATED -->
+                        <div class="flex justify-between items-start border-b border-gray-100 pb-3 border-dashed">
+                            <div class="flex gap-3">
+                                <div class="bg-brand-main/10 p-2 rounded-lg text-brand-dark h-fit"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark text-sm md:text-base">24/7 Whatsapp : Lifetime Guidance</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">Unlimited access to doctors and nutritionists for personalized advice questions, progress tracking, and maximum results.</p>
+                                </div>
+                            </div>
+                            <div class="text-right min-w-[85px]">
+                                <div class="text-xs text-gray-400 font-bold line-through">SGD 409.00</div>
+                                <div class="text-sm font-black text-[#00c955]">FREE</div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex justify-between items-start border-b border-gray-100 pb-3 border-dashed">
+                            <div class="flex gap-3">
+                                <div class="bg-brand-main/10 p-2 rounded-lg text-brand-dark h-fit"><i data-lucide="truck" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark text-sm md:text-base">Free Premium Shipping</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">FAST 2-day delivery with full insurance coverage</p>
+                                </div>
+                            </div>
+                            <div class="text-right min-w-[85px]">
+                                <div class="text-xs text-gray-400 font-bold line-through">SGD 19.00</div>
+                                <div class="text-sm font-black text-[#00c955]">FREE</div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex justify-between items-start border-b border-gray-100 pb-3 border-dashed">
+                            <div class="flex gap-3">
+                                <div class="bg-brand-main/10 p-2 rounded-lg text-brand-dark h-fit"><i data-lucide="crown" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark text-sm md:text-base">Free Wellous Membership</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">Lifetime access with surprise gifts, exclusive discounts, and community events</p>
+                                </div>
+                            </div>
+                            <div class="text-right min-w-[85px]">
+                                <div class="text-xs text-gray-400 font-bold line-through">SGD 79.00</div>
+                                <div class="text-sm font-black text-[#00c955]">FREE</div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 (Lifetime 1-on-1 Guidance) REMOVED as requested -->
+
+                        <!-- Item 5 -->
+                        <div class="flex justify-between items-start border-b border-gray-100 pb-3 border-dashed">
+                            <div class="flex gap-3">
+                                <div class="bg-brand-main/10 p-2 rounded-lg text-brand-dark h-fit"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-brand-dark text-sm md:text-base">Anti-Inflammatory Guide</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">Digital eBook that contains the guide on how daily routine can help on Anti-Inflammatory</p>
+                                </div>
+                            </div>
+                            <div class="text-right min-w-[85px]">
+                                <div class="text-xs text-gray-400 font-bold line-through">SGD 129.00</div>
+                                <div class="text-sm font-black text-[#00c955]">FREE</div>
+                            </div>
+                        </div>
+
+                        <!-- Item 6 REMOVED as requested -->
+                        
+                        <!-- Removed Total from here -->
+                    </div>
+                </div>
+
+                <!-- CTA Hook with Floating Arrow AND Total Value Box -->
+                <div class="mt-12 text-center relative flex flex-col items-center">
+                    
+                    <!-- NEW: Horizontal Box for Total Real Value (Green Font, No Line-through) -->
+                    <div class="bg-white border-2 border-gray-100 rounded-xl px-8 py-4 mb-6 shadow-sm inline-flex items-center gap-4 hover:shadow-md transition transform hover:-translate-y-1">
+                        <span class="text-gray-500 font-bold uppercase tracking-widest text-sm md:text-base">TOTAL REAL VALUE :</span>
+                        <span class="text-3xl md:text-4xl font-black text-[#00c955]">$745</span>
+                    </div>
+
+                    <p class="text-2xl md:text-4xl font-bold text-brand-dark mb-8">
+                        Get everything above for just <span class="text-brand-main bg-brand-dark/5 px-4 py-2 rounded-lg underline decoration-4 underline-offset-8 decoration-brand-main">$159.67</span> today !
+                    </p>
+                    <div class="animate-bounce">
+                        <a href="#offer">
+                            <i data-lucide="arrow-down" class="w-16 h-16 text-brand-dark mx-auto fill-brand-main drop-shadow-xl hover:scale-110 transition cursor-pointer"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: PACKAGES (Updated Layout: 1 - 6 - 3) -->
+    <section id="offer" class="bg-brand-dark py-24 px-4 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full filter blur-[150px]"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-main rounded-full filter blur-[200px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-6">
+                    Choose Your <span class="text-brand-main">Relief</span> Plan
+                </h2>
+                <p class="text-gray-300 text-xl font-medium">Official Store Exclusive. Free Shipping across Singapore.</p>
+            </div>
+
+            <!-- Grid: 3 Columns. Items stretch to same height. -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch justify-center max-w-6xl mx-auto">
+                
+                <!-- PACKAGE 1: STARTER PACK (Left - 1 Bottle) -->
+                <div class="bg-white rounded-3xl p-6 relative group hover:shadow-2xl hover:-translate-y-2 transition duration-300 border-4 border-transparent flex flex-col h-full w-full order-1">
+                    <!-- Header Area: Fixed Min-Height for Alignment -->
+                    <div class="text-center mb-6 min-h-[180px] flex flex-col justify-end">
+                        <h3 class="text-2xl font-bold text-gray-500 uppercase tracking-widest">Starter Pack</h3>
+                        
+                        <!-- Original Price Strikethrough -->
+                        <div class="text-base text-gray-400 line-through mt-2">SGD 115</div>
+                        <div class="text-4xl font-black text-brand-dark mt-1">$95 <span class="text-base font-medium text-gray-400">/ Box</span></div>
+                        
+                        <!-- Savings Badge -->
+                        <div class="inline-block bg-green-100 text-green-700 text-sm font-bold px-3 py-1 rounded-[10px] mt-2">Saved SGD 20</div>
+                        
+                        <p class="text-sm text-brand-main font-bold mt-2">30-Day Trial</p>
+                    </div>
+
+                    <!-- Image Area: Fixed Height for Alignment -->
+                    <div class="rounded-2xl p-4 mb-6 flex items-center justify-center h-56 bg-white">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36283_Dg9nNcWk.png" alt="1 Bottle Starter" class="h-full w-auto object-contain hover:scale-110 transition duration-500">
+                    </div>
+
+                    <!-- List Area: Flex Grow to push button down -->
+                    <ul class="space-y-3 mb-8 pl-2 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            <strong>1 Box ( 30 Days Supply )</strong>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Reduces Initial Itchiness
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Improve digestives system
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            8 hours flushes toxins
+                        </li>
+                    </ul>
+
+                    <!-- Bottom Area: Installment & Button -->
+                    <div class="mt-auto">
+                        <div class="text-center mb-4 text-sm font-bold text-gray-500 flex items-center justify-center gap-2">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36267_FkIUl95C.png" alt="Atome" class="h-5 w-auto">
+                            SGD 31.67 / Month
+                        </div>
+
+                        <button onclick="addToCart('starter', 95, 1)" class="w-full border-2 border-brand-dark text-brand-dark font-black text-lg py-4 rounded-xl hover:bg-brand-dark hover:text-white transition uppercase tracking-widest">
+                            STARTER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PACKAGE 2: PREMIUM PACK (Center - 6 Bottles - Highlighted) -->
+                <div class="bg-white rounded-3xl p-6 relative shadow-[0_0_50px_rgba(0,201,85,0.4)] border-4 border-brand-main z-20 flex flex-col h-full transform md:scale-105 order-2">
+                    <!-- Ribbon -->
+                    <div class="absolute top-0 inset-x-0 mx-auto w-fit bg-brand-main text-brand-dark text-sm font-black px-6 py-1 rounded-b-xl uppercase tracking-wider shadow-sm">
+                        BEST VALUE
+                    </div>
+
+                    <!-- Header Area -->
+                    <div class="text-center mb-6 pt-6 min-h-[180px] flex flex-col justify-end">
+                        <h3 class="text-2xl font-bold text-brand-dark uppercase tracking-widest">Premium Pack</h3>
+                        
+                        <!-- Original Price Strikethrough -->
+                        <div class="text-sm text-gray-400 line-through mt-2">SGD 570</div>
+                        <div class="text-4xl font-black text-brand-dark mt-1">$479 <span class="text-sm font-medium text-gray-400">/ Set</span></div>
+                        
+                        <!-- Savings Badge -->
+                        <div class="inline-block bg-brand-alert text-white text-xs font-bold px-2 py-1 rounded-[10px] mt-2 animate-pulse">Saved SGD 91</div>
+
+                        <p class="text-xs text-brand-dark font-bold mt-2 uppercase">Deepest Gut Repair</p>
+                    </div>
+
+                    <!-- Image Area -->
+                    <div class="rounded-2xl p-4 mb-6 flex items-center justify-center h-56 bg-white">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36291_3QegUC1z.png" alt="6 Bottles Premium" class="h-full w-auto object-contain hover:scale-105 transition filter drop-shadow-xl">
+                    </div>
+
+                    <!-- List Area -->
+                    <ul class="space-y-3 mb-8 pl-2 flex-grow">
+                        <li class="flex items-center gap-3 text-sm font-bold text-brand-dark">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            <strong>6 Box ( 180 Days Supply )</strong>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-brand-dark">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Deep Gut-Skin Detox
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-brand-dark">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Anti-Inflammatory Diet Guide
+                        </li>
+                        <li class="flex items-center gap-3 text-sm font-bold text-brand-dark">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Lifetime 24/7 Whatsapp Consult
+                        </li>
+                    </ul>
+
+                    <!-- Bottom Area -->
+                    <div class="mt-auto">
+                        <div class="text-center mb-4 text-sm font-bold text-brand-dark flex items-center justify-center gap-2">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36267_FkIUl95C.png" alt="Atome" class="h-5 w-auto">
+                            SGD 159.67 / Month
+                        </div>
+
+                        <button onclick="addToCart('premium', 479, 6)" class="w-full bg-brand-main text-brand-dark font-black py-4 rounded-xl shadow-lg hover:scale-105 hover:shadow-brand-main/50 transition transform flex items-center justify-center gap-2 animate-zoom-in-out uppercase tracking-wide text-lg">
+                            Add to Cart <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PACKAGE 3: PRO PACK (Right - 3 Bottles) -->
+                <div class="bg-white rounded-3xl p-6 relative group hover:shadow-xl transition duration-300 border-4 border-transparent flex flex-col h-full order-3">
+                    <!-- Header Area -->
+                    <div class="text-center mb-6 min-h-[180px] flex flex-col justify-end">
+                        <h3 class="text-2xl font-bold text-gray-500 uppercase tracking-widest">Pro Pack</h3>
+                        
+                        <!-- Original Price Strikethrough -->
+                        <div class="text-base text-gray-400 line-through mt-2">SGD 285</div>
+                        <div class="text-4xl font-black text-brand-dark mt-1">$259 <span class="text-base font-medium text-gray-400">/ Set</span></div>
+                        
+                        <!-- Savings Badge -->
+                        <div class="inline-block bg-green-100 text-green-700 text-sm font-bold px-3 py-1 rounded-[10px] mt-2">Saved SGD 26</div>
+
+                        <p class="text-sm text-brand-main font-bold mt-2">Complete Reset Cycle</p>
+                    </div>
+
+                    <!-- Image Area -->
+                    <div class="rounded-2xl p-4 mb-6 flex items-center justify-center h-56 bg-white">
+                        <img src="https://cdn.estore5s.com/estore/1805/1805_36284_EmQMFxEn.png" alt="3 Bottles Pro" class="h-full w-auto object-contain hover:scale-105 transition">
+                    </div>
+
+                    <!-- List Area -->
+                    <ul class="space-y-3 mb-8 pl-2 flex-grow">
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            <strong>3 Box ( 90 Days Supply )</strong>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Calms Redness & Swelling
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Repairs Skin Barrier
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-600 font-medium">
+                            <div class="bg-green-100 p-1 rounded-full flex-shrink-0"><i data-lucide="check" class="w-4 h-4 text-brand-main"></i></div> 
+                            Includes Diet Guide
+                        </li>
+                    </ul>
+
+                    <!-- Bottom Area -->
+                    <div class="mt-auto">
+                        <div class="text-center mb-4 text-sm font-bold text-gray-500 flex items-center justify-center gap-2">
+                            <img src="https://cdn.estore5s.com/estore/1805/1805_36267_FkIUl95C.png" alt="Atome" class="h-5 w-auto">
+                            SGD 86.33 / Month
+                        </div>
+
+                        <button onclick="addToCart('pro', 259, 3)" class="w-full border-2 border-brand-dark text-brand-dark font-black text-lg py-4 rounded-xl hover:bg-brand-dark hover:text-white transition uppercase tracking-widest">
+                            PRO
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment & Trust Badges -->
+            <div class="mt-16 flex justify-center">
+                <div class="bg-white rounded-xl p-4 shadow-lg inline-flex flex-wrap justify-center items-center gap-4">
+                      <!-- Paynow (UPDATED) -->
+                      <img src="https://cdn.estore5s.com/estore/438/438_36289_t6XSWevz.png" alt="Paynow" class="h-6 w-auto object-contain">
+                      <!-- Stripe -->
+                      <img src="https://cdn.estore5s.com/estore/438/438_36288_1SOYOOre.png" alt="Stripe" class="h-6 w-auto object-contain">
+                      <!-- Divider -->
+                      <div class="w-px h-6 bg-gray-200"></div>
+                      <!-- Guarantee & Atome (UPDATED) -->
+                      <img src="https://cdn.estore5s.com/estore/1805/1805_36268_I2mKnOVF.webp" alt="Guarantee" class="h-8 w-auto object-contain">
+                      <img src="https://cdn.estore5s.com/estore/1805/1805_36267_FkIUl95C.png" alt="Atome" class="h-6 w-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Q&A) SECTION (Greatly Expanded) -->
+    <section class="py-16 px-4 max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-center text-brand-dark mb-8">Q&A - Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            
+            <!-- Third-Party Tested -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden" open>
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Is SPIRO+ Third-Party Tested?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Every ingredient and dosage in SPIRO Plus is third-party tested. This guarantees that what you see on the label is what you get, so you know exactly what you’re putting into your body.
+                </div>
+            </details>
+
+            <!-- Ingredients -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    What are the ingredients?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Our focused formula combines 23 clinically-backed ingredients designed to restore gut balance and improve digestion from the inside out. Formulated with supergreens, spirulina, prebiotic fiber, and enzyme-rich extracts, all working together to help your body feel lighter, cleaner, and more regular. Packed with 17 powerful digestive enzymes, 8 natural superfoods, and gentle plant fibers such as spirulina, chorella, spinach etc.
+                </div>
+            </details>
+
+            <!-- How to Enjoy -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    How do I consume SPIRO+?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Everyday 2 tablets. Either before bed or after a heavy lunch. Chew (veggie taste) or swallow with water.
+                </div>
+            </details>
+
+            <!-- When will I get my order -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    When will I get my order?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location. Usually takes 2-3 days.
+                </div>
+            </details>
+
+            <!-- What is Spiro Plus -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    What is SPIRO+?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus is a bilayer chewable tablet formulated to enhance detoxification, improve digestion and absorption of nutrients and replenish essential nutrients in the body. Building upon the success of the original Spi2ro, SPI2RO Plus has been meticulously enhanced to deliver superior health benefits.
+                </div>
+            </details>
+
+            <!-- Artificial Colours -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Does SPIRO+ contain any artificial colours or flavours?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus does not contain any artificial colouring or flavouring agents. The blue and green colors are naturally derived from the ingredients, such as Blue Spirulina and nutritional grasses.
+                </div>
+            </details>
+
+            <!-- Tablets per bottle -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    How many tablets per bottle?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Each bottle of SPI2RO Plus contains 60 bilayer chewable tablets.
+                </div>
+            </details>
+
+            <!-- DigeSEB Pro -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    What makes DigeSEB Pro different from other digestive enzymes?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    DigeSEB Pro contains a unique blend of 17 digestive enzymes that break down a wide range of nutrients, enhancing nutrient absorption and improving digestive efficiency. This advanced formulation supports better digestion and gut health compared to standard enzyme formulas. Developed by Specialty Enzymes & Probiotics, a pioneering nutraceutical company based in the USA with over 60 years of innovative expertise in enzyme technology, DigeSEB Pro is designed to optimize digestion and nutrient absorption.
+                </div>
+            </details>
+
+            <!-- Flavour -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    What is the flavour profile?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus has a refreshing grassy lime taste, which makes it enjoyable and easy to incorporate into your daily routine.
+                </div>
+            </details>
+
+            <!-- Supplement -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Is SPIRO+ a supplement?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus is a functional food classified under food category by National Pharmaceutical Regulatory Agency (NPRA) and is regulated under Food Safety and Quality Division (FSQ), Ministry of Health Malaysia (MOH). SPI2RO Plus is not a supplement.
+                </div>
+            </details>
+
+            <!-- Results -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    What results can be expected?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus enhances detoxification, helping to relieve constipation and promote smoother, quicker bowel movements. It supports frequent and complete bowel movements, improves overall gut health, and alleviates symptoms of indigestion such as bloating, burping, and flatulence. Additionally, it provides essential nutrients, reduces inflammation, and boosts immunity.
+                </div>
+            </details>
+
+            <!-- How fast -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    How fast can I see results?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Detoxification effects from SPI2RO Plus can typically be felt within 4-12 hours of consumption, though individual experiences may vary. For relief from indigestion symptoms, benefits are usually noticeable shortly after consumption.
+                </div>
+            </details>
+
+            <!-- Diabetics -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Can diabetics consume SPIRO+?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Yes, SPI2RO Plus is safe for diabetics and will not cause a spike in blood sugar levels. In fact, its formulation may help regulate blood glucose levels.
+                </div>
+            </details>
+
+            <!-- Pregnant -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Can pregnant or breastfeeding women consume SPIRO+?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    SPI2RO Plus is generally safe due to its natural ingredients. However, we advise pregnant and breastfeeding women to consult their doctor before consumption to ensure safety.
+                </div>
+            </details>
+
+            <!-- IBS -->
+            <details class="group bg-white rounded-lg border border-gray-200 overflow-hidden">
+                <summary class="flex justify-between items-center font-bold cursor-pointer p-4 bg-gray-50 group-open:bg-white group-open:text-brand-main transition">
+                    Can I take SPIRO+ if I have IBS (Irritable Bowel Syndrome)?
+                    <span class="transition group-open:rotate-180"><i data-lucide="chevron-down" class="w-5 h-5"></i></span>
+                </summary>
+                <div class="text-gray-600 p-4 pt-0 leading-relaxed">
+                    Yes, SPI2RO Plus is safe for consumption and will not cause a spike in blood sugar levels. In fact, its formulation may help regulate blood glucose levels.
+                </div>
+            </details>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4 text-center text-sm">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-black text-2xl tracking-tighter text-white mb-6">
+                SPI<span class="text-brand-main">2</span>RO <span class="text-sm font-medium ml-1 bg-gray-700 px-1 rounded">PLUS</span>
+            </div>
+            <p class="mb-6">
+                Designed for the Urban Lifestyle. Restoring freedom, one tablet at a time.
+            </p>
+            <div class="flex justify-center gap-6 mb-8 text-xs font-semibold uppercase tracking-wider">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+                <a href="#" class="hover:text-white">Contact Us</a>
+            </div>
+            <p class="text-xs text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Disclaimer: These statements have not been evaluated by the HSA. This product is not intended to diagnose, treat, cure, or prevent any disease. Results may vary individually.
+            </div>
+            <div class="mt-8 text-xs">
+                © 2024 SPI2RO Plus Singapore. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 z-50 shadow-[0_-5px_10px_rgba(0,0,0,0.05)]">
+        <a href="#offer" class="block w-full bg-brand-main text-brand-dark font-bold text-center py-3 rounded-lg shadow-lg">
+            Check Availability (Save $75)
+        </a>
+    </div>
+    
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/6512345678" target="_blank" class="fixed bottom-24 md:bottom-8 right-4 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition flex items-center gap-2 font-bold animate-bounce-slight group">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap">Chat With Us</span>
+    </a>
+
+    <!-- MODAL POPUP (Advisor Bio) -->
+    <div id="advisor-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black bg-opacity-70 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="bg-white rounded-2xl w-full max-w-lg relative z-10 overflow-hidden shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-gray-100 p-2 rounded-full hover:bg-gray-200 transition">
+                <i data-lucide="x" class="w-5 h-5 text-gray-600"></i>
+            </button>
+            <div class="p-8">
+                <div class="flex flex-col items-center text-center mb-6">
+                    <img id="modal-img" src="" class="w-24 h-24 rounded-full object-cover border-4 border-brand-main mb-4" alt="Advisor">
+                    <h3 id="modal-name" class="text-2xl font-bold text-brand-dark"></h3>
+                    <p id="modal-title" class="text-brand-main font-bold uppercase text-xs tracking-wider"></p>
+                </div>
+                <div class="bg-gray-50 rounded-xl p-4 max-h-[40vh] overflow-y-auto">
+                    <ul id="modal-bio" class="space-y-3 text-sm text-gray-700 list-disc pl-4 marker:text-brand-main"></ul>
+                </div>
+                <div class="mt-6 text-center">
+                    <button onclick="closeModal()" class="text-sm font-bold text-gray-500 hover:text-brand-dark underline">Close Bio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: DOWNGRADE CONFIRMATION MODAL -->
+    <div id="downgrade-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDowngradeModal()"></div>
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm relative z-10 shadow-2xl text-center transform transition-all scale-100">
+            <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce-slight">
+                <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-brand-dark mb-2">Switch to Smaller Package?</h3>
+            <p class="text-gray-600 text-sm mb-6 leading-relaxed">
+                You are switching to a smaller package. You might lose the <strong>Best Value</strong> savings and benefits. Are you sure?
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeDowngradeModal()" class="flex-1 px-4 py-3 border border-gray-300 rounded-xl text-gray-700 font-bold hover:bg-gray-50 transition">
+                    No, Keep It
+                </button>
+                <button onclick="confirmDowngradeAction()" class="flex-1 px-4 py-3 bg-brand-dark text-white rounded-xl font-bold hover:bg-opacity-90 transition shadow-lg">
+                    Yes, Switch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialization Scripts -->
+    <script>
+        lucide.createIcons();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ADVISOR DATA (Existing)
+        const advisors = [
+            {
+                name: "Dr. Phan Chia Wei",
+                title: "Wellous MRBA, Wellous MedicalMushroom Expert",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35955_rD5zhzj8.webp",
+                bio: [
+                    "PhD in Medical Biotechnology (2012-2015), Universiti Malaya",
+                    "Senior Lecturer at Universiti Malaya",
+                    "Honorary treasurer of the Young Scientists Network-Academy of Sciences Malaysia (YSN-ASM) (2024 – 2026)",
+                    "EXCO member of YSN-ASM from 2018 – current. Including chairing the Science Media Working Group and co-chairing the Science Outreach Working Group",
+                    "Editorial Board of the International Journal of Medicinal Mushrooms"
+                ]
+            },
+            {
+                name: "Dr. Amir Farid Isahak",
+                title: "Wellous Medical Advisor",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35949_yhL1mUKi.webp",
+                bio: [
+                    "Medical degree from the University of Queensland, Australia",
+                    "Obstetrician and Gynecologist",
+                    "Professional qualifications from the National University of Singapore and the Royal College of Obstetricians and Gynaecologists, London",
+                    "Over 10 years of experience as a health columnist for The Sunday Star"
+                ]
+            },
+            {
+                name: "Prof. Chai Lay Ching",
+                title: "Wellous Food & Microbiology Advisor & 2018 L’Oréal-UNESCO Women in Science Award",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35948_CsylMtfW.webp",
+                bio: [
+                    "Ph.D. in Food Science and Technology from Universiti Putra Malaysia (UPM)",
+                    "Vice President (Education) at Sunway University, Malaysia",
+                    "12 years of lecturing experience at the Faculty of Science, University of Malaya (UM)",
+                    "Member of the National Science Council, Ministry of Science, Technology, and Innovation (MOSTI), Malaysia",
+                    "Member of the Ministry of Health and the ASEAN Committee on Food and Microbiology",
+                    "President of the Malaysian Young Scientists Network",
+                    "Recipient of the 2018 L’Oréal-UNESCO Women in Science Award",
+                    "Recipient of the 2022 Young Female Scientist Award from the Malaysian Invention and Design Society"
+                ]
+            },
+            {
+                name: "Mr. Ray Yap",
+                title: "Wellous Chief Scientific Officer",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35951_IG5CvTih.webp",
+                bio: [
+                    "Master’s degree in Pharmacology from the University of Strathclyde, UK",
+                    "Senior Pharmaceutical Technology and Research Pharmacist since 2014",
+                    "Trained as a provisional registered pharmacist at Hospital Pakar Sultanah Fatimah Muar from 2011 to 2013",
+                    "Conducted research on pharmacotherapy patient care in the UK and Malaysia in 2009",
+                    "12 years of experience in pharmaceutical and nutritional product research and development"
+                ]
+            },
+            {
+                name: "Dr. Sandy",
+                title: "Wellous Product Development Specialist",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35950_ZosECK37.webp",
+                bio: [
+                    "Ph.D. in Pharmaceutical Technology from Universiti Sains Malaysia (USM)",
+                    "Over 10 years of experience in the research and development of drugs and nutritional supplements",
+                    "Involved in various Bioavailability/Bioequivalence (BA/BE) studies",
+                    "Author of numerous internationally peer-reviewed scientific papers"
+                ]
+            },
+            {
+                name: "Dr. Alan Piong",
+                title: "Wellous Product Strategy Consultant",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35954_bmrVrOIA.webp",
+                bio: [
+                    "Over 30 years of expertise in medical pharmacology.",
+                    "Earned his Ph.D. in Healthcare Management in 2011, marking a key milestone in his distinguished career.",
+                    "Extensive international experience in pharmaceutical management, with 30 years of leadership and 25 years in pioneering product development, driving innovation and excellence."
+                ]
+            },
+            {
+                name: "Prof. Kim Kah Hwi",
+                title: "Wellous Biomedical Advisor & winner of over 102 innovation awards",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35947_swaGYHY7.webp",
+                bio: [
+                    "Ph.D. in Neurophysiology from Gifu University, Japan",
+                    "30 years of teaching experience as a Professor of Physiology at the University of Malaya",
+                    "Holds 17 registered patents with the Intellectual Property Corporation of Malaysia",
+                    "Received 102 innovation awards from various countries, including Malaysia, Switzerland, Taiwan, Korea, Russia, and Thailand"
+                ]
+            },
+            {
+                name: "Dr. Lin Chih-Feng",
+                title: "Wellous Taiwan Consultation Physician",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35952_Uwa48PCf.webp",
+                bio: [
+                    "Master’s Degree, Hunan University of Chinese Medicine",
+                    "Specialises in Internal Medicine with a focus on digestive and metabolic diseases; acute and chronic hepatitis; nutrition and weight loss treatment; as well as regenerative medicine and cell therapy",
+                    "Chief Physician at multiple medical institutions in Taiwan, including Shuang Ho Hospital, Ministry of Health and Welfare",
+                    "Specialist Physician at Taiwan Society of Internal Medicine and Taiwan Society of Gastroenterological Endoscopy",
+                    "Member Physician at several organisations, including Taiwan Association of Gerontology and Geriatrics"
+                ]
+            },
+            {
+                name: "Dr. Paul Strodtbeck",
+                title: "Wellous Clinical Consultant",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35946_KLRWHkAm.webp",
+                bio: [
+                    "Over 35 years of experience in adult and geriatric medicine",
+                    "Special interest in dermatology, including extensive experience in skin biopsies",
+                    "Practicing physician with strong expertise in clinical management and patient-centered care",
+                    "Doctor of Medicine (M.D.), Wright State University Boonshoft School of Medicine, Dayton, Ohio (1983)",
+                    "Board Certified, American Board of Internal Medicine",
+                    "Clinical focus: Individualized treatment planning, shared decision-making, and comprehensive patient care"
+                ]
+            },
+            {
+                name: "Dr. Ester Ellen Trees Bolt",
+                title: "Wellbeing & Scientific Advisor",
+                img: "https://cdn.estore5s.com/estore/1805/1805_36206_uLRJKrrj.png",
+                bio: [
+                    "Senior Lecturer in Sunway University, with a research focus on workforce well-being in healthcare settings",
+                    "Visiting Research Fellow, University of Leeds, Centre for Employment Relations, Innovation and Change",
+                    "PhD & Master’s in Management, with health-related research spanning healthcare workforce well-being, employee mobility, and workforce transitions",
+                    "Award recipient of the Michael Beverly Innovation Fellowship Grant for research on nurse well-being in the UK National Health Service (NHS)",
+                    "Extensive research collaboration across Malaysia, the UK, and Europe, with publications in top-tier international journals on healthcare workforce and well-being"
+                ]
+            },
+            {
+                name: "Dr. Rizki Nasution",
+                title: "Wellous Indonesia Consultant Physician",
+                img: "https://cdn.estore5s.com/estore/1805/1805_35953_suJBR4Hd.webp",
+                bio: [
+                    "Bachelor of Medicine, Faculty of Medicine, UGM Yogyakarta.",
+                    "Head of Responsible & Implementing Doctor at the Griya Az-Zahra Pratama Clinic.",
+                    "Responsible Doctor and Implementing Doctor at the In House Clinic of PT. HM Sampoerna Tbk",
+                    "IDI (Ikatan Dokter Indonesia) Management.",
+                    "Medical Health Speaker & Trainer at the PT HM Sampoerna Tbk",
+                    "Committee Member of the Indonesian Family Doctors Association"
+                ]
+            },
+            {
+                name: "Dr. Hoo Kie Ngie",
+                title: "Wellous Veterinary Surgeon",
+                img: "https://cdn.estore5s.com/estore/1805/1805_36207_YiiKqcHY.png",
+                bio: [
+                    "Doctor of Veterinary Medicine (DVM), Universiti Putra Malaysia (UPM) (2000)",
+                    "Over 22 years of experience in animal health and surgical care",
+                    "Specializes in orthopedics, obstetrics (cesarean procedures), and neurosurgery",
+                    "Partner veterinarian at a private veterinary clinic (2002)",
+                    "Founder and Principal Veterinarian of his own practice (Established 2007)",
+                    "Professional focus: Advanced surgical management and comprehensive veterinary care",
+                    "Supports Wellous’ expansion into pet health with strong scientific credibility and professional trust"
+                ]
+            }
+        ];
+
+        const modal = document.getElementById('advisor-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalName = document.getElementById('modal-name');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBio = document.getElementById('modal-bio');
+
+        function openModal(index) {
+            const person = advisors[index];
+            modalImg.src = person.img;
+            modalName.innerText = person.name;
+            modalTitle.innerText = person.title;
+            modalBio.innerHTML = '';
+            person.bio.forEach(point => {
+                const li = document.createElement('li');
+                li.innerText = point;
+                modalBio.appendChild(li);
+            });
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        // CART FUNCTIONALITY
+        let cart = {
+            item: null, // 'starter', 'pro', 'premium'
+            price: 0,
+            quantity: 0
+        };
+        
+        // Variable to store pending downgrade item
+        let pendingCartItem = null;
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const cartOverlay = document.getElementById('cart-overlay');
+            const cartCount = document.getElementById('cart-count');
+            
+            if (cartSidebar.classList.contains('translate-x-full')) {
+                cartSidebar.classList.remove('translate-x-full');
+                cartSidebar.classList.add('translate-x-0');
+                cartOverlay.classList.remove('hidden');
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                cartSidebar.classList.remove('translate-x-0');
+                cartOverlay.classList.add('hidden');
+            }
+        }
+
+        // Proceed to Checkout Logic
+        function proceedToCheckout() {
+            if (!cart.item) {
+                alert("Please select a package first.");
+                return;
+            }
+            
+            // Map cart items to URLs
+            const urls = {
+                'starter': 'https://deepgutdetox.estore5s.com/sg/en-US/express/spiro-plus-1-bottle',
+                'pro': 'https://deepgutdetox.estore5s.com/sg/en-US/express/spiro-plus-3-bottle',
+                'premium': 'https://deepgutdetox.estore5s.com/sg/en-US/express/spiro-plus-6-bottle'
+            };
+            
+            if (urls[cart.item]) {
+                window.location.href = urls[cart.item];
+            }
+        }
+
+        function addToCart(type, price, quantity) {
+            // DOWNGRADE CHECK LOGIC
+            const levels = { 'starter': 1, 'pro': 2, 'premium': 3 };
+            
+            // Check if cart is NOT empty AND new level is LESS than current level
+            if (cart.item && levels[type] < levels[cart.item]) {
+                // Store the intended item
+                pendingCartItem = { type, price, quantity };
+                // Show Custom Modal instead of window.confirm
+                document.getElementById('downgrade-modal').classList.remove('hidden');
+                return; // Stop execution until user confirms
+            }
+
+            // If no downgrade (upgrade or empty cart), proceed directly
+            executeAddToCart(type, price, quantity);
+        }
+
+        // NEW: Function specifically for upgrades within the cart (Seamless, no toggle)
+        function upgradeCart(type, price, quantity) {
+            cart = { item: type, price: price, quantity: quantity };
+            updateCartUI();
+            // Note: We intentionally do NOT call toggleCart() here to keep the sidebar open
+        }
+
+        // Function called when user clicks "Yes" in modal
+        function confirmDowngradeAction() {
+            if (pendingCartItem) {
+                executeAddToCart(pendingCartItem.type, pendingCartItem.price, pendingCartItem.quantity);
+                pendingCartItem = null; // Clear pending
+            }
+            closeDowngradeModal();
+        }
+
+        // Function called when user clicks "No" or Background
+        function closeDowngradeModal() {
+            document.getElementById('downgrade-modal').classList.add('hidden');
+            pendingCartItem = null;
+        }
+
+        // The actual logic to update cart state
+        function executeAddToCart(type, price, quantity) {
+            cart = { item: type, price: price, quantity: quantity };
+            updateCartUI();
+            toggleCart(); // Open cart sidebar
+            
+            // Show Cart Count
+            const cartCount = document.getElementById('cart-count');
+            cartCount.innerText = "1";
+            cartCount.classList.remove('opacity-0');
+        }
+
+        function updateCartUI() {
+            const cartContainer = document.getElementById('cart-items-container');
+            const cartTotal = document.getElementById('cart-total');
+            const upsellContainer = document.getElementById('upsell-container');
+            const upsellText = document.getElementById('upsell-text');
+            const upsellBtn = document.getElementById('upsell-btn');
+            const timerBanner = document.getElementById('cart-timer-banner');
+
+            // Clear previous items
+            cartContainer.innerHTML = '';
+
+            if (!cart.item) {
+                cartContainer.innerHTML = `
+                    <div class="text-center py-10 text-gray-400">
+                        <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>`;
+                cartTotal.innerText = "$0.00";
+                upsellContainer.classList.add('hidden');
+                
+                // Hide timer if cart empty
+                timerBanner.classList.add('hidden');
+                return;
+            }
+
+            // Show timer if cart not empty
+            timerBanner.classList.remove('hidden');
+
+            // Add Item HTML
+            let itemName = cart.item === 'starter' ? 'Starter Pack (1 Box)' : 
+                           cart.item === 'pro' ? 'Pro Pack (3 Boxes)' : 'Premium Pack (6 Boxes)';
+            let itemImg = cart.item === 'starter' ? 'https://cdn.estore5s.com/estore/1805/1805_36283_Dg9nNcWk.png' :
+                          cart.item === 'pro' ? 'https://cdn.estore5s.com/estore/1805/1805_36284_EmQMFxEn.png' : 'https://cdn.estore5s.com/estore/1805/1805_36291_3QegUC1z.png';
+
+            let bonusHTML = '';
+
+            if (cart.item === 'starter') {
+                bonusHTML = `
+                    <!-- Value #1 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">Standard Shipping</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">Standard shipping with 2-3 days</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #2 -->
+                    <div class="flex justify-between items-start">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">30 Days Whatsapp : Nutritionist Guidance</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">30 days guidance from our nutritionist</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                `;
+            } else if (cart.item === 'pro') {
+                bonusHTML = `
+                    <!-- Value #1 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">90 Days Whatsapp : Nutritionist Guidance</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">90 days guidance from our nutritionist</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #2 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">Priority Shipping</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">Standard shipping with 1-2 days</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #3 -->
+                    <div class="flex justify-between items-start">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">Anti-Inflammatory eBook</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">eBook for anti-inflammatory guides your lifestyle</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                `;
+            } else if (cart.item === 'premium') {
+                bonusHTML = `
+                    <!-- Value #1 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">24/7 Whatsapp : Lifetime Guidance</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">Unlimited access to doctors and nutritionists</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #2 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">Premium Shipping</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">Premium full insurance delivery within 1-2 days</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #3 -->
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">Anti-Inflammatory eBook</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">eBook for anti-inflammatory guides your lifestyle</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                    <!-- Value #4 -->
+                    <div class="flex justify-between items-start">
+                        <div class="pr-2">
+                            <div class="text-[11px] font-bold text-gray-800 leading-tight">SPIRO+ Pro Membership</div>
+                            <div class="text-[9px] text-gray-500 mt-0.5">Surprise gifts, up to 8% exclusive discounts</div>
+                        </div>
+                        <div class="text-[10px] font-black text-brand-main whitespace-nowrap">FREE</div>
+                    </div>
+                `;
+            }
+
+            let html = `
+                <div class="flex items-center gap-4 border border-gray-100 p-3 rounded-xl bg-white shadow-sm mb-4">
+                    <img src="${itemImg}" class="w-16 h-16 object-contain bg-gray-50 rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-brand-dark">${itemName}</h4>
+                        <div class="text-xs text-gray-500">Free Priority Shipping</div>
+                        <div class="font-bold text-brand-main mt-1">$${cart.price}</div>
+                    </div>
+                    <button onclick="removeItem()" class="text-gray-400 hover:text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+
+                <!-- ADDED: Value Pack List (Boxed) -->
+                <div class="bg-white border-2 border-brand-main/20 rounded-xl p-3 shadow-sm mb-2">
+                    <div class="flex items-center gap-2 mb-3 pb-2 border-b border-dashed border-gray-200">
+                        <div class="bg-brand-main text-white text-[10px] font-bold px-2 py-0.5 rounded">BONUS</div>
+                        <span class="text-xs font-bold text-brand-dark">Included Free Gifts:</span>
+                    </div>
+                    ${bonusHTML}
+                </div>
+            `;
+            cartContainer.innerHTML = html;
+            cartTotal.innerText = "$" + cart.price.toFixed(2);
+
+            // Upsell Logic with Enhanced Bonuses
+            if (cart.item === 'starter') {
+                upsellContainer.classList.remove('hidden');
+                
+                // Define bonuses for Pro Upgrade
+                let upgradeBonuses = `
+                    <div class="mt-2 bg-white/60 p-2 rounded-lg border border-brand-main/20">
+                        <div class="text-[10px] font-bold text-gray-500 mb-1 uppercase tracking-wider">Upgrade Bonuses:</div>
+                        <ul class="text-[10px] text-gray-700 space-y-1">
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> 90 Days Nutritionist Guidance</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> Priority Shipping (1-2 Days)</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> Anti-Inflammatory eBook</li>
+                        </ul>
+                    </div>
+                `;
+                
+                upsellText.innerHTML = "Upgrade to <strong>Pro Pack (3 Boxes)</strong> for just <strong>$259</strong>? You save $26!" + upgradeBonuses;
+                // USE upgradeCart to prevent closing sidebar
+                upsellBtn.onclick = () => upgradeCart('pro', 259, 3);
+                
+            } else if (cart.item === 'pro') {
+                upsellContainer.classList.remove('hidden');
+                
+                // Define bonuses for Premium Upgrade
+                let upgradeBonuses = `
+                    <div class="mt-2 bg-white/60 p-2 rounded-lg border border-brand-main/20">
+                        <div class="text-[10px] font-bold text-gray-500 mb-1 uppercase tracking-wider">Upgrade Bonuses:</div>
+                        <ul class="text-[10px] text-gray-700 space-y-1">
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> Lifetime Whatsapp Guidance</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> Premium Shipping (Insured)</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="gift" class="w-3 h-3 text-brand-main"></i> SPIRO+ Pro Membership</li>
+                        </ul>
+                    </div>
+                `;
+                
+                upsellText.innerHTML = "Best Deal: Upgrade to <strong>Premium (6 Boxes)</strong> for <strong>$479</strong>. Save $91!" + upgradeBonuses;
+                // USE upgradeCart to prevent closing sidebar
+                upsellBtn.onclick = () => upgradeCart('premium', 479, 6);
+                
+            } else {
+                upsellContainer.classList.add('hidden');
+            }
+            
+            // Re-init Icons for new HTML
+            lucide.createIcons();
+        }
+
+        function removeItem() {
+            cart = { item: null, price: 0, quantity: 0 };
+            updateCartUI();
+            document.getElementById('cart-count').classList.add('opacity-0');
+        }
+
+        // TIMER LOGIC
+        function startTimer() {
+            let time = 10 * 60 * 100; // 10 minutes in centiseconds
+            const timerEl = document.getElementById('countdown-timer');
+            
+            setInterval(() => {
+                if (time <= 0) return;
+                time--;
+                
+                let min = Math.floor(time / 6000);
+                let sec = Math.floor((time % 6000) / 100);
+                let ms = time % 100;
+                
+                timerEl.innerText = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}:${ms.toString().padStart(2, '0')}`;
+            }, 10);
+        }
+        
+        startTimer();
+
+    </script>
+</body>
+</html>
